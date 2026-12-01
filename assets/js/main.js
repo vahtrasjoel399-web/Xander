@@ -25,13 +25,23 @@
   function paintSwitch() {
     var on = root.dataset.theme === 'light';
     switches.forEach(function (b) { b.setAttribute('aria-checked', String(on)); });
-    $('meta[name=theme-color]').content = on ? '#F4F5F6' : '#0A0B0D';
+    $('meta[name=theme-color]').content = on ? '#F1F0EE' : '#000000';
   }
   switches.forEach(function (b) {
     b.addEventListener('click', function () {
-      if (root.dataset.theme === 'light') delete root.dataset.theme; else root.dataset.theme = 'light';
-      try { localStorage.setItem('theme', root.dataset.theme || 'dark'); } catch (e) {}
-      paintSwitch();
+      function flip() {
+        if (root.dataset.theme === 'light') delete root.dataset.theme; else root.dataset.theme = 'light';
+        try { localStorage.setItem('theme', root.dataset.theme || 'dark'); } catch (e) {}
+        paintSwitch();
+      }
+      if (still.matches || !document.startViewTransition) { flip(); return; }
+      /* the light spreads from the switch */
+      var r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      document.startViewTransition(flip).ready.then(function () {
+        root.animate({ clipPath: ['circle(0 at ' + x + 'px ' + y + 'px)', 'circle(' + far + 'px at ' + x + 'px ' + y + 'px)'] },
+          { duration: 620, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
+      }).catch(function () {});
     });
   });
   paintSwitch();
@@ -46,16 +56,90 @@
   });
 
   /* ---------- reveals and nodes ---------- */
-  function watch(els, cls, margin) {
+  function watch(els, cls, margin, stagger, done) {
     if (still.matches) { els.forEach(function (el) { el.classList.add(cls); }); return; }
     var io = new IntersectionObserver(function (list) {
+      var n = 0;
       list.forEach(function (x) {
-        if (x.isIntersecting || x.boundingClientRect.top < 0) { x.target.classList.add(cls); io.unobserve(x.target); }
+        if (!x.isIntersecting && x.boundingClientRect.top >= 0) return;
+        if (stagger) x.target.style.setProperty('--d', n++);
+        x.target.classList.add(cls); io.unobserve(x.target);
+        if (done) done(x.target);
       });
     }, { rootMargin: margin });
     els.forEach(function (el) { io.observe(el); });
   }
+  /* Motion classes are added here, so nothing stays hidden without JS or with reduced motion. */
+  var LOW = '0px 0px -12% 0px';
+  if (!still.matches) {
+    $$('h2.rv').forEach(function (h) {
+      var words = h.textContent.trim().split(/\s+/);
+      h.classList.remove('rv'); h.classList.add('split'); h.textContent = '';
+      words.forEach(function (t, i) {
+        var w = document.createElement('span'), s = document.createElement('span');
+        w.className = 'w'; s.textContent = t; s.style.setProperty('--i', i); w.appendChild(s);
+        if (i) h.appendChild(document.createTextNode(' '));
+        h.appendChild(w);
+      });
+    });
+    watch($$('.split'), 'in', LOW);
+    watch($$('.sec'), 'on', '0px 0px -30% 0px');
+    $$('.svc, .qa, .facts > div, .field, .step > div, .rev').forEach(function (el) { el.classList.add('rise'); });
+    watch($$('.rise'), 'in', '0px 0px -6% 0px', true);
+    $$('.shot').forEach(function (el) { el.classList.add('cut'); });
+    watch($$('.cut'), 'in', LOW, true, function (el) { var b = $('[data-ba]', el); if (b && b.hint) setTimeout(b.hint, 1100); });
+
+    $$('.say').forEach(function (q) {
+      var words = q.textContent.split(' ');
+      q.textContent = '';
+      words.forEach(function (t, i) {
+        var s = document.createElement('span');
+        s.textContent = t; s.style.setProperty('--i', i);
+        if (i) q.appendChild(document.createTextNode(' '));
+        q.appendChild(s);
+      });
+    });
+    watch($$('.say'), 'in', '0px 0px -25% 0px');
+
+    /* counties come on from the hub outwards */
+    var bus = $('.bus');
+    $$('li:not(.hub)', bus).forEach(function (li, i) {
+      li.style.setProperty('--d', wide.matches ? Math.round(parseFloat(li.style.getPropertyValue('--l')) * 15) : i * 100);
+    });
+    bus.classList.add('wait');
+    watch([bus], 'in', '0px 0px -25% 0px');
+
+    /* phone number rolls in, then goes back to plain text */
+    var tel = $('.big-tel'), num = tel.textContent;
+    tel.setAttribute('aria-label', num); tel.textContent = ''; tel.classList.add('roll');
+    num.split('').forEach(function (ch, i) {
+      var s = document.createElement('span'), c = document.createElement('i');
+      c.textContent = ch; c.style.setProperty('--i', i); s.appendChild(c); tel.appendChild(s);
+    });
+    watch([tel], 'in', LOW, false, function () {
+      setTimeout(function () { tel.classList.remove('roll'); tel.textContent = num; tel.removeAttribute('aria-label'); }, 1500);
+    });
+
+    watch($$('.spec dd.v'), 'read', LOW, true);
+
+    var mark = $('.foot-logo');
+    mark.classList.add('wait');
+    watch([mark], 'in', '0px 0px -8% 0px');
+
+    /* the idle current runs only while the hero is visible */
+    new IntersectionObserver(function (e) { $('.hero').classList.toggle('on', e[e.length - 1].isIntersecting); }).observe($('.hero .board'));
+  }
   watch($$('.rv'), 'in', '0px 0px -10% 0px');
+
+  /* menu shows where you are */
+  var spy = new IntersectionObserver(function (list) {
+    list.forEach(function (x) {
+      var a = $('.nav a[href="#' + x.target.id + '"]');
+      if (a) a.classList.toggle('here', x.isIntersecting);
+    });
+  }, { rootMargin: '-45% 0px -54% 0px' });
+  $$('.sec[id]').forEach(function (s) { spy.observe(s); });
+
   watch($$('[data-node]'), 'lit', '0px 0px -42% 0px');
 
   /* ---------- the wire ---------- */
@@ -81,6 +165,7 @@
     at = Math.abs(d) < .5 ? t : at + d * .16;
     live.style.transform = 'scaleY(' + (at / len) + ')';
     tip.style.transform = 'translateY(' + at + 'px)';
+    tip.style.setProperty('--v', Math.max(-1, Math.min(1, d / 260)).toFixed(3));   /* tail grows with scroll speed */
     earth.classList.toggle('lit', at >= len - 1);
     raf = at === t ? 0 : requestAnimationFrame(frame);
   }
@@ -108,6 +193,18 @@
     var knob = $('.ba-knob', box), x = 50, down = false;
     function set(v) { x = Math.max(4, Math.min(96, v)); box.style.setProperty('--x', x); knob.setAttribute('aria-valuenow', Math.round(x)); }
     function move(e) { var r = box.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); }
+    /* one short swing to show that it moves; any touch stops it */
+    var used = false;
+    box.hint = function () {
+      var t0 = performance.now();
+      (function swing(now) {
+        var p = Math.min(1, Math.max(0, now - t0) / 1900);
+        if (used) return;
+        box.style.setProperty('--x', 50 + Math.sin(p * Math.PI * 2) * 20 * (1 - p * .35));
+        if (p < 1) requestAnimationFrame(swing); else box.style.setProperty('--x', 50);
+      })(t0);
+    };
+    ['pointerdown', 'keydown'].forEach(function (n) { box.addEventListener(n, function () { used = true; }, true); });
     box.addEventListener('pointerdown', function (e) { if (e.button) return; down = true; box.setPointerCapture(e.pointerId); move(e); });
     box.addEventListener('pointermove', function (e) { if (down) move(e); });
     ['pointerup', 'pointercancel'].forEach(function (n) { box.addEventListener(n, function () { down = false; }); });
