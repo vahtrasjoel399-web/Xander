@@ -1,7 +1,8 @@
 /*
   Direction: the page is one live circuit.
   Reference  switchboard drawings, equipment rating plates, fluorescent tubes
-  Palette    black #000000, surface #111110, line #2B2A28, text #EDEAE8, silver #B7B5B0, muted #ABA9A4 (all from the logo). No accent hue: live = silver-white #EDEAE8, dead = #2B2A28; light theme inverts
+  Palette    aluminium #E6E9EC, surface #DBDDE0, text #1C1C1C, copper-orange #A33F00, steel panel #3F5568 (client's pick, no. 100).
+             Dark theme: steel #14191E with copper #FF9152 and the metal logo
   Type       Jost 500 (display, after the logo lettering), Onest 400/500 (body), JetBrains Mono (labels)
   Grid       12 col, max 1280, 8px spacing, sharp corners, 45 degree cuts, 1px drawing lines
   Signature  board in the hero -> the gap in the logo X closes -> run along the hero floor -> wire down the page -> earth symbol
@@ -41,27 +42,37 @@
 @font-face{font-family:'Jost';font-style:normal;font-weight:500 600;font-display:swap;src:url(/assets/fonts/jost-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 
 @layer base {
+  /* Palette 100 "aluminium and steel", chosen by the client 02.12.2026 */
   :root {
-    --bg: #000000; --surface: #111110; --line: #2B2A28; --text: #EDEAE8; --muted: #ABA9A4;
-    --accent: #EDEAE8; --ink: #000000; --hot: #B7B5B0;   /* hot = button hover */
-    --spark: #FFFFFF; --glow: rgb(237 234 232 / .5);
-    --m1: #60605F; --m2: #B7B5B0; --m3: #EDEAE8; --m4: #CACAC6;   /* logo metal */
-    --edge: #8F8D89B3;           /* field borders, placeholder outlines */
+    --bg: #E6E9EC; --surface: #DBDDE0; --line: #C2C4C7; --text: #1C1C1C; --muted: #5F6061;
+    --accent: #A33F00; --ink: #FFFFFF; --hot: #7F3100;   /* hot = button hover */
+    --spark: #A33F00; --glow: rgb(163 63 0 / .3);
+    --m1: #1C1C1C; --m2: #1C1C1C; --m3: #1C1C1C; --m4: #1C1C1C;   /* logo: flat on light */
+    --edge: #7B7C7E;             /* field borders, placeholder outlines */
     --live: var(--accent);       /* energised line work */
     --focus: var(--accent);
-    --dots: rgb(237 234 232 / .04); --dots-lit: rgb(237 234 232 / .22);
+    --dots: rgb(28 28 28 / .07); --dots-lit: rgb(28 28 28 / .27);
     --ease: cubic-bezier(.2,.7,.2,1);
     --pad: 20px; --wire-x: 8px; --head: 64px;
-    color-scheme: dark;
-  }
-  :root[data-theme="light"] {
-    --bg: #F1F0EE; --surface: #E6E4E1; --line: #CBC8C3; --text: #0C0C0B; --muted: #55534F;
-    --accent: #0C0C0B; --ink: #F1F0EE; --hot: #45433F; --spark: #0C0C0B; --glow: rgb(12 12 11 / .18);
-    --m1: #0C0C0B; --m2: #0C0C0B; --m3: #0C0C0B; --m4: #0C0C0B;
-    --edge: #5E5C59B8; --focus: #0C0C0B;
-    --dots: rgb(12 12 11 / .06); --dots-lit: rgb(12 12 11 / .26);
     color-scheme: light;
   }
+  /* the same at night: dark steel, brighter copper, metal logo */
+  :root[data-theme="dark"] {
+    --bg: #14191E; --surface: #1C2329; --line: #313A43; --text: #E6E9EC; --muted: #A4ADB5;
+    --accent: #FF9152; --ink: #14191E; --hot: #FFB487; --spark: #FF9152; --glow: rgb(255 145 82 / .45);
+    --m1: #5E6A75; --m2: #B4BDC6; --m3: #EEF1F4; --m4: #CAD1D8;
+    --edge: #7F8A94;
+    --dots: rgb(230 233 236 / .05); --dots-lit: rgb(230 233 236 / .24);
+    color-scheme: dark;
+  }
+  /* the board in the hero is a steel panel in both themes */
+  .hero .board {
+    --bg: #495E70; --surface: #3F5568; --line: #5F7181; --text: #F2F3F4; --muted: #D2D7DB; --edge: #A9B2BB;
+    --accent: #FFC9A6; --live: #FFC9A6; --spark: #FFC9A6; --glow: rgb(255 201 166 / .4);
+  }
+  /* the X on the steel panel is always light: its gradient lives in the header, so it is set here */
+  .hero .board svg.draw path[fill^="url(#metal"] { fill: #F2F3F4; }
+  .hero .board svg.draw path[fill="url(#metal-t)"] { opacity: .4; }
   @media (min-width: 768px) { :root { --pad: 48px; --wire-x: 16px; --head: 72px; } }
 
   html { scroll-behavior: smooth; scroll-padding-top: var(--head); -webkit-text-size-adjust: 100%; }
@@ -154,7 +165,7 @@
   .wire-tip { position: absolute; left: -3px; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px 3px var(--glow); opacity: 0; }
   .js .wire-live { transform: scaleY(0); will-change: transform; }
   .js .wire-tip { opacity: 1; will-change: transform; }
-  [data-theme="light"] .wire-tip { box-shadow: 0 0 0 3px var(--glow); }
+  :root:not([data-theme="dark"]) .wire-tip { box-shadow: 0 0 0 3px var(--glow); }
 
   .node { position: absolute; z-index: 2; left: calc(var(--wire-x) - var(--pad) - 4px); top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border: 1px solid var(--muted); border-radius: 50%; background: var(--bg); }
   .node::before, .node::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; }
@@ -174,8 +185,8 @@
   .tube { display: block; }
   .tube .ln { position: relative; isolation: isolate; display: block; white-space: nowrap; width: max-content; padding: 0 .04em .16em .18em; margin: 0 0 -.16em -.18em; }  /* padding keeps J and commas inside the clipped gradient */
   .tube .ln::after { content: attr(data-t); content: attr(data-t) / ""; position: absolute; left: .18em; top: 0; z-index: -1; color: transparent; text-shadow: 0 0 40px var(--glow); opacity: 0; }
-  /* brushed silver, dark theme only */
-  @media not (forced-colors: active) { :root:not([data-theme="light"]) .tube .ln { background: linear-gradient(178deg, #EDEAE8 38%, #B7B5B0 80%); -webkit-background-clip: text; background-clip: text; color: transparent; } }
+  /* brushed metal headline, dark theme only */
+  @media not (forced-colors: active) { :root[data-theme="dark"] .tube .ln { background: linear-gradient(178deg, #EEF1F4 38%, #B4BDC6 80%); -webkit-background-clip: text; background-clip: text; color: transparent; } }
   .place { display: block; margin-top: 20px; font: 500 clamp(20px, 2.3vw, 33px)/1.25 "Jost", "Century Gothic", sans-serif; text-transform: none; text-wrap: balance; }
   .board { position: relative; border: 1px solid var(--line); background: var(--surface); margin-inline: 0; }
   .board svg.draw { display: block; width: 100%; height: auto; }
@@ -288,12 +299,12 @@
   .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
   .ba .top { position: absolute; inset: 0; overflow: hidden; transform: translateX(calc((var(--x) - 100) * 1%)); }
   .ba .top img { transform: translateX(calc((100 - var(--x)) * 1%)); }
-  .ba .tag { position: absolute; z-index: 2; top: 16px; padding: 6px 10px; background: #000000; color: #EDEAE8; }
+  .ba .tag { position: absolute; z-index: 2; top: 16px; padding: 6px 10px; background: #1C1C1C; color: #FFFFFF; }
   .ba .ph-label { position: absolute; z-index: 2; bottom: 16px; background: #000000; color: #EDEAE8; max-width: 44%; border-color: #8F8D89; }
   .ba-bar { position: absolute; z-index: 3; inset: 0; transform: translateX(calc(var(--x) * 1%)); pointer-events: none; }
-  .ba-bar::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: #EDEAE8; }
-  .ba-knob { position: absolute; left: -28px; top: 50%; margin-top: -28px; width: 56px; height: 56px; display: grid; place-items: center; background: #EDEAE8; color: #000000; pointer-events: auto; cursor: ew-resize; touch-action: pan-y; }
-  .ba-knob:focus-visible { outline-color: #EDEAE8; }
+  .ba-bar::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: #FFFFFF; box-shadow: 0 0 0 1px rgb(0 0 0 / .25); }
+  .ba-knob { position: absolute; left: -28px; top: 50%; margin-top: -28px; width: 56px; height: 56px; display: grid; place-items: center; background: #A33F00; color: #FFFFFF; pointer-events: auto; cursor: ew-resize; touch-action: pan-y; }
+  .ba-knob:focus-visible { outline-color: #FFFFFF; }
 
   /* ---------- 04 rating plate ---------- */
   .plate-sheet { position: relative; border: 1px solid var(--edge); background: var(--surface); padding: 40px 24px; }
@@ -355,7 +366,7 @@
   .big-tel:hover { text-decoration: underline; text-decoration-thickness: 4px; text-decoration-color: var(--accent); text-underline-offset: .14em; }
   .field label, .field .lb { display: block; margin-bottom: 8px; font-weight: 500; font-size: 16px; }
   .field :is(input:not([type=file]), select, textarea) { width: 100%; min-height: 56px; padding: 14px 16px; border: 1px solid var(--edge); background-color: var(--surface); color: var(--text); font-size: 17px; line-height: 1.5; }
-  .field select { appearance: none; padding-right: 48px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%238F8D89' stroke-width='1.5'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+  .field select { appearance: none; padding-right: 48px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%237B7C7E' stroke-width='1.5'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
   .field :is(input, select, textarea):focus-visible { outline-offset: 0; }
   .field .err { display: none; margin-top: 8px; font-size: 15px; }
   .field .err::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--accent); outline: 1px solid var(--ink); }

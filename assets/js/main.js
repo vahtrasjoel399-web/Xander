@@ -23,15 +23,15 @@
   /* ---------- light switch ---------- */
   var switches = $$('[data-switch]');
   function paintSwitch() {
-    var on = root.dataset.theme === 'light';
+    var on = root.dataset.theme === 'dark';
     switches.forEach(function (b) { b.setAttribute('aria-checked', String(on)); });
-    $('meta[name=theme-color]').content = on ? '#F1F0EE' : '#000000';
+    $('meta[name=theme-color]').content = on ? '#14191E' : '#E6E9EC';
   }
   switches.forEach(function (b) {
     b.addEventListener('click', function () {
       function flip() {
-        if (root.dataset.theme === 'light') delete root.dataset.theme; else root.dataset.theme = 'light';
-        try { localStorage.setItem('theme', root.dataset.theme || 'dark'); } catch (e) {}
+        if (root.dataset.theme === 'dark') delete root.dataset.theme; else root.dataset.theme = 'dark';
+        try { localStorage.setItem('xTheme', root.dataset.theme || 'light'); } catch (e) {}
         paintSwitch();
       }
       if (still.matches || !document.startViewTransition) { flip(); return; }
@@ -213,6 +213,24 @@
       if (k) { e.preventDefault(); set(x + k); }
     });
   });
+
+  /* ---------- prices and facts from /admin/. Until something is saved there, the page keeps its own text ---------- */
+  function apply(d) {
+    var l = root.lang, unit = { et: ['', '/h', '/m²', '/tk'], ru: ['', '/ч', '/м²', '/шт'], en: ['', '/h', '/m²', '/pc'] }[l];
+    var from = { et: 'alates ', ru: 'от ', en: 'from ' }[l];
+    root.dataset.prices = d.showPrices ? 'show' : 'hide';
+    $$('[data-price]').forEach(function (el) {
+      var p = d.prices[el.dataset.price] || {};
+      el.textContent = p.amount ? (p.from ? from : '') + (l === 'en' ? p.amount.replace(',', '.') : p.amount) + ' €' + (unit[['', 'h', 'm2', 'pc'].indexOf(p.unit)] || '') : '';
+    });
+    $$('[data-fact]').forEach(function (el) {
+      var v = d[el.dataset.fact], txt = typeof v === 'string' ? v : (v && (v[l] || v.et)) || '';
+      el.textContent = txt; el.closest('[data-row]').hidden = !txt;
+    });
+    $$('[data-emergency]').forEach(function (el) { el.hidden = !d.emergency; });
+  }
+  fetch('/api/content').then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (j) { if (j.data) apply(j.data); }).catch(function () {});
 
   /* ---------- service row -> form ---------- */
   $$('a[data-type]').forEach(function (a) {

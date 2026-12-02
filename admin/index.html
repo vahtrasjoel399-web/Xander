@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E6E9EC">
+<title>Xander Teenus OÜ</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header>
+  <a href="/et/"><img src="/assets/img/logo-black.svg" width="112" height="53" alt="Xander Teenus OÜ"></a>
+  <div class="langs"><button type="button" data-ui="et">ET</button><button type="button" data-ui="ru">RU</button></div>
+  <button type="button" id="out" hidden data-t="out"></button>
+</header>
+
+<main>
+  <p id="note" class="note" role="alert" hidden></p>
+
+  <form id="login" hidden>
+    <h1 data-t="login"></h1>
+    <label for="pw" data-t="password"></label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button class="hot" type="submit" data-t="enter"></button>
+  </form>
+
+  <form id="edit" hidden novalidate>
+    <h1 data-t="prices"></h1>
+    <label class="tick"><input type="checkbox" id="showPrices"><span data-t="showPrices"></span></label>
+    <div id="rows"></div>
+
+    <h2 data-t="facts"></h2>
+    <p class="hint" data-t="factsHint"></p>
+    <div id="texts"></div>
+    <div class="pair">
+      <div><label for="mtr" data-t="mtr"></label><input id="mtr" maxlength="40" autocomplete="off"></div>
+      <div><label for="certificate" data-t="certificate"></label><input id="certificate" maxlength="60" autocomplete="off"></div>
+    </div>
+    <label class="tick"><input type="checkbox" id="emergency"><span data-t="emergency"></span></label>
+
+    <div class="save">
+      <button class="hot" type="submit" data-t="save"></button>
+      <p id="state" role="status"></p>
+    </div>
+  </form>
+</main>
+<script src="/admin/admin.js" defer></script>
+</body>
+</html>
