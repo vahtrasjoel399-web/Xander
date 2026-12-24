@@ -6,7 +6,7 @@ import { extname, join, normalize, sep } from 'node:path';
 const PORT = Number(process.env.PORT || 4321);
 const root = import.meta.dirname;
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain', '.json': 'application/json' };
-const open = /^\/(et|ru|en|assets)\/|^\/(index\.html|robots\.txt|sitemap\.xml|llms\.txt)?$/;   // nothing else is served
+const open = /^\/(et|ru|en|juhend|assets)\/|^\/(index\.html|robots\.txt|sitemap\.xml|llms\.txt)?$/;   // nothing else is served
 const { headers: rules } = JSON.parse(await readFile(join(root, 'vercel.json'), 'utf8'));
 
 createServer(async (req, res) => {
@@ -23,7 +23,7 @@ createServer(async (req, res) => {
     }
     if (url.pathname === '/') { res.writeHead(307, { Location: '/et/' }).end(); return; }
     let path = decodeURIComponent(url.pathname);
-    if (/^\/(et|ru|en)$/.test(path)) path += '/';
+    if (/^\/(et|ru|en|juhend)$/.test(path)) path += '/';
     if (path.endsWith('/')) path += 'index.html';
     const file = normalize(join(root, path));
     if (!open.test(path) || !file.startsWith(root + sep) || !(await stat(file).catch(() => null))?.isFile()) { res.writeHead(404).end('Not found'); return; }
