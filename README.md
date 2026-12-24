@@ -15,7 +15,7 @@ Bing also feeds ChatGPT search and Copilot. Create or claim the Google Business 
 
 ## Editing (Sanity Studio)
 Prices, hours, MTR number, certificate, 24/7 label, three FAQ answers and the work photos are edited at
-https://xander-teenus.sanity.studio (`/admin` on the site redirects there). Guide for the owner: `JUHEND.md`.
+https://xander-teenus.sanity.studio (`/admin` on the site redirects there). Guide for the owner: `JUHEND.html`.
 Sanity project `coyisrz1`, dataset `production` (public, read by `api/content.js`; no keys, no env variables).
 A change shows on the site in about a minute. After changing the fields in `studio/sanity.config.js`:
 
