@@ -4,6 +4,16 @@
       "source": "/",
       "destination": "/et/",
       "permanent": false
+    },
+    {
+      "source": "/admin",
+      "destination": "https://xander-teenus.sanity.studio",
+      "permanent": false
+    },
+    {
+      "source": "/admin/",
+      "destination": "https://xander-teenus.sanity.studio",
+      "permanent": false
     }
   ],
   "headers": [
@@ -26,23 +36,6 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
-        }
-      ]
-    },
-    {
-      "source": "/admin(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "no-cache"
-        },
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
         }
       ]
     }

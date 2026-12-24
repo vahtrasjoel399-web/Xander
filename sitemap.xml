@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://[DOMAIN]/et/</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="et" href="https://[DOMAIN]/et/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://[DOMAIN]/ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://[DOMAIN]/en/"/>
@@ -9,6 +10,7 @@
   </url>
   <url>
     <loc>https://[DOMAIN]/ru/</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="et" href="https://[DOMAIN]/et/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://[DOMAIN]/ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://[DOMAIN]/en/"/>
@@ -16,6 +18,7 @@
   </url>
   <url>
     <loc>https://[DOMAIN]/en/</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="et" href="https://[DOMAIN]/et/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://[DOMAIN]/ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://[DOMAIN]/en/"/>

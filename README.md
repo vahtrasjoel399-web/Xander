@@ -4,25 +4,30 @@ Static HTML. The pages are `et/`, `ru/` and `en/index.html`; `/` redirects to `/
 
 ## Run locally
     npm install
-    npm run dev        (http://127.0.0.1:4321/et/, admin at /admin/)
+    npm run dev        (http://127.0.0.1:4321/et/)
 
-Put `ADMIN_PASSWORD=...` (14+ characters) into `.env.local`. Local data goes to `.data/content.json`.
 
-## Admin page (/admin/)
-Prices, opening hours, MTR number, certificate, 24/7 label and three FAQ answers. Empty fields are not shown on the site.
-Vercel setup, once:
-1. Storage -> Create -> Blob -> access **Private**, connect it to this project (all environments).
-2. Settings -> Environment Variables: `ADMIN_PASSWORD`, 14+ characters, type Secret.
-3. Redeploy. Recommended: Firewall -> rate limit for `/api/session` (for example 10 requests per 10 minutes per IP).
-Changing the password signs everyone out. Nothing secret is stored in the repo.
+## Domain and search (do once the domain is connected in Vercel)
+    npm run domain -- example.ee
+Replaces `[DOMAIN]` in the pages, `sitemap.xml`, `robots.txt` and `llms.txt`. Commit and push after.
+Then: Google Search Console and Bing Webmaster Tools -> add the domain -> submit `https://example.ee/sitemap.xml`.
+Bing also feeds ChatGPT search and Copilot. Create or claim the Google Business Profile with the same name, phone and area.
+
+## Editing (Sanity Studio)
+Prices, hours, MTR number, certificate, 24/7 label, three FAQ answers and the work photos are edited at
+https://xander-teenus.sanity.studio (`/admin` on the site redirects there). Guide for the owner: `JUHEND.md`.
+Sanity project `coyisrz1`, dataset `production` (public, read by `api/content.js`; no keys, no env variables).
+A change shows on the site in about a minute. After changing the fields in `studio/sanity.config.js`:
+
+    cd studio && npm install && npm run deploy
 
 ## Still open
 `[PRICE]` `[HOURS]` `[MTR NR]` `[CERTIFICATE]` `[RESPONSE TIME]` `[CALL-OUT FEE]` `[WARRANTY]` `[PRIVACY POLICY]`
-`[FORM ENDPOINT]` `[DOMAIN]`. Find and replace across the project.
+`[FORM ENDPOINT]` `[DOMAIN]` (see "Domain and search"). Find and replace across the project.
 
 Facts filled in on 30.11.2026 from e-Äriregister (17254839) and the company's Hange.ee profile.
 The Hange.ee rating (4.9, 24 ratings) in the reviews is dated 01.12.2026: update it from time to time.
-Three questions (response time, call-out fee, warranty) stay hidden until they are answered in /admin/.
+Three questions (response time, call-out fee, warranty) stay hidden until they are answered in the Studio.
 
 Reviews: 3 short excerpts of 24 from Hange.ee, read on 01.12.2026. ET is the original wording ((…) = cut), RU and EN are translations.
 The quotes on the old site ish.free.nf were not used: their authors are not on Hange.ee and could not be verified.

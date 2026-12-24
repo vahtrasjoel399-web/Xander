@@ -214,7 +214,7 @@
     });
   });
 
-  /* ---------- prices and facts from /admin/. Until something is saved there, the page keeps its own text ---------- */
+  /* ---------- prices, facts and photos from Sanity Studio. If it cannot be read, the page keeps its own text ---------- */
   function apply(d) {
     var l = root.lang, unit = { et: ['', '/h', '/m²', '/tk'], ru: ['', '/ч', '/м²', '/шт'], en: ['', '/h', '/m²', '/pc'] }[l];
     var from = { et: 'alates ', ru: 'от ', en: 'from ' }[l];
@@ -228,6 +228,11 @@
       el.textContent = txt; el.closest('[data-row]').hidden = !txt;
     });
     $$('[data-emergency]').forEach(function (el) { el.hidden = !d.emergency; });
+    /* photos set in the Studio replace the files the page came with */
+    Object.keys(d.photos || {}).forEach(function (k) {
+      var file = '/assets/img/work-' + k.replace(/[A-Z]/g, function (c) { return '-' + c.toLowerCase(); }) + '.webp';
+      $$('img[src="' + file + '"]').forEach(function (i) { i.src = d.photos[k]; });
+    });
   }
   fetch('/api/content').then(function (r) { return r.ok ? r.json() : {}; })
     .then(function (j) { if (j.data) apply(j.data); }).catch(function () {});

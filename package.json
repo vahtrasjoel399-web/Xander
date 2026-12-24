@@ -3,15 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node --env-file-if-exists=.env.local dev.mjs"
+    "dev": "node dev.mjs",
+    "domain": "node scripts/domain.mjs"
   },
   "engines": {
     "node": ">=22"
-  },
-  "dependencies": {
-    "@vercel/blob": "^2.9.0"
-  },
-  "overrides": {
-    "zod": "^4.6.6"
   }
 }
