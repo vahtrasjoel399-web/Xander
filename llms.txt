@@ -20,8 +20,8 @@
 - Low-voltage work: low-voltage cabling, gate automation cabling, low-voltage cabinets
 
 ## Pages
-- [Estonian](https://[DOMAIN]/et/): main site
-- [Russian](https://[DOMAIN]/ru/)
-- [English](https://[DOMAIN]/en/)
+- [Estonian](https://www.xanderteenus.ee/et/): main site
+- [Russian](https://www.xanderteenus.ee/ru/)
+- [English](https://www.xanderteenus.ee/en/)
 - [Client reviews on Hange.ee](https://www.hange.ee/xander-teenus-oa/60652/firma/)
 - [Business register entry](https://ariregister.rik.ee/est/company/17254839)

@@ -20,4 +20,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://[DOMAIN]/sitemap.xml
+Sitemap: https://www.xanderteenus.ee/sitemap.xml
